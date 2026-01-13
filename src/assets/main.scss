@@ -1,0 +1,573 @@
+@import "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap";
+
+:root {
+  color-scheme: dark;
+
+  --bg: #070b16;
+  --bg-glow: #0b1223;
+  --surface: #0f172a;
+  --surface-alt: #121c2f;
+  --surface-strong: #182235;
+  --border: rgb(148 163 184 / 18%);
+  --border-strong: rgb(148 163 184 / 32%);
+  --text-primary: #e5e7eb;
+  --text-muted: #94a3b8;
+  --text-soft: #cbd5e1;
+  --accent: #38bdf8;
+  --accent-strong: #60a5fa;
+  --accent-glow: rgb(56 189 248 / 28%);
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --shadow-soft: 0 18px 40px rgb(5 8 16 / 45%);
+  --shadow-card: 0 12px 30px rgb(15 23 42 / 60%);
+}
+
+body {
+  margin: 0;
+  font-family: Manrope, "Noto Sans", sans-serif;
+  color: var(--text-primary);
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgb(56 189 248 / 12%), transparent 60%),
+    radial-gradient(900px 520px at 85% -5%, rgb(129 140 248 / 12%), transparent 55%), var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+textarea {
+  font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+  font-feature-settings: "calt" 1;
+  text-rendering: optimizelegibility;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a364c;
+  border: 2px solid var(--bg);
+  border-radius: 5px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4a67;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+.app-header {
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 28px;
+  background: rgb(10 15 28 / 92%);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgb(4 6 16 / 40%);
+  backdrop-filter: blur(14px);
+}
+
+.header-brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  font-weight: 700;
+  color: #f8fafc;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgb(56 189 248 / 25%);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: Fraunces, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-button {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+  cursor: pointer;
+  background: rgb(24 34 53 / 80%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgb(5 8 16 / 35%);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.action-button:hover {
+  color: #f8fafc;
+  background: rgb(30 41 59 / 90%);
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 26px rgb(7 12 24 / 45%);
+  transform: translateY(-1px);
+}
+
+.action-button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--accent-glow),
+    0 0 0 4px rgb(5 8 16 / 70%);
+}
+
+.action-button--ghost {
+  color: var(--accent);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.action-button--ghost:hover {
+  color: #bae6fd;
+  background: rgb(56 189 248 / 12%);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.app-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pane-input {
+  background: rgb(10 15 28 / 55%);
+  border-right: 1px solid var(--border);
+}
+
+.pane-output {
+  background: var(--surface);
+}
+
+.pane-header {
+  padding: 10px 18px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: rgb(15 23 42 / 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+.input-area {
+  flex: 1;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+  resize: none;
+  background: rgb(6 10 22 / 85%);
+  border: none;
+}
+
+.input-area:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgb(56 189 248 / 35%);
+}
+
+.input-area::placeholder {
+  color: rgb(148 163 184 / 65%);
+}
+
+.error-banner {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 18px;
+  font-size: 12px;
+  color: var(--danger);
+  background: rgb(248 113 113 / 12%);
+  border-top: 1px solid rgb(248 113 113 / 25%);
+}
+
+.error-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--danger);
+  border-radius: 999px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.mode-tabs {
+  display: flex;
+  background: rgb(8 14 24 / 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+.mode-tab {
+  position: relative;
+  padding: 14px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.mode-tab:hover {
+  color: var(--text-soft);
+  background: rgb(15 23 42 / 40%);
+}
+
+.mode-tab.is-active {
+  color: #bae6fd;
+  background: rgb(12 20 36 / 85%);
+  border-color: var(--accent);
+}
+
+.mode-tab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgb(56 189 248 / 40%);
+}
+
+.view-container {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+}
+
+.view-panel {
+  height: 100%;
+}
+
+.tree-view {
+  padding: 26px 28px 32px;
+  font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+  font-size: 14px;
+  color: var(--text-soft);
+  user-select: text;
+}
+
+.graph-view {
+  width: 100%;
+  height: 100%;
+}
+
+.graph-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: rgb(24 34 53 / 70%);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+.empty-icon-svg {
+  width: 24px;
+  height: 24px;
+  color: var(--text-muted);
+}
+
+.empty-text {
+  margin: 0;
+  font-size: 14px;
+}
+
+.resize-handle {
+  position: relative;
+  width: 6px;
+  cursor: col-resize;
+  background: #0f172a;
+  border-right: 1px solid #1e293b;
+  border-left: 1px solid #1e293b;
+  transition: all 0.2s ease;
+}
+
+.resize-handle::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  content: "";
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #475569 20%,
+    #64748b 50%,
+    #475569 80%,
+    transparent
+  );
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.resize-handle:hover::before,
+.resize-handle.active::before {
+  opacity: 1;
+}
+
+.resize-handle:hover,
+.resize-handle.active {
+  background: #1e293b;
+  border-right-color: #334155;
+  border-left-color: #334155;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.source-view {
+  min-height: 100%;
+  padding: 16px 0;
+}
+
+.source-line {
+  display: flex;
+  gap: 20px;
+  padding: 0 20px;
+  line-height: 1.7;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.source-line:hover {
+  background: rgb(56 189 248 / 8%);
+}
+
+.line-number {
+  width: 48px;
+  padding-top: 2px;
+  font-family: "JetBrains Mono", "IBM Plex Mono", monospace;
+  font-size: 12px;
+  color: rgb(148 163 184 / 70%);
+  text-align: right;
+  user-select: none;
+}
+
+.line-content {
+  flex: 1;
+  white-space: pre;
+}
+
+.json-tree-item {
+  position: relative;
+  padding-left: 18px;
+  margin-left: 18px;
+  line-height: 1.7;
+}
+
+.json-tree-item::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 1px;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    rgb(56 189 248 / 40%) 0%,
+    rgb(56 189 248 / 12%) 45%,
+    rgb(148 163 184 / 10%) 100%
+  );
+}
+
+.key {
+  margin-right: 6px;
+  font-weight: 600;
+  color: #7dd3fc;
+}
+
+.string {
+  color: var(--success);
+}
+
+.number {
+  color: #fb923c;
+}
+
+.boolean {
+  color: var(--warning);
+}
+
+.null {
+  color: var(--text-muted);
+}
+
+.json-branch,
+.json-leaf {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 10px;
+  margin: 2px 0;
+  border-radius: 8px;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.json-branch {
+  cursor: pointer;
+}
+
+.json-branch:hover,
+.json-leaf:hover {
+  background: linear-gradient(90deg, rgb(56 189 248 / 12%), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgb(56 189 248 / 8%);
+}
+
+.json-branch:focus-within {
+  background: rgb(56 189 248 / 12%);
+  box-shadow: inset 0 0 0 1px rgb(56 189 248 / 24%);
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin-right: 2px;
+  color: var(--text-muted);
+  cursor: pointer;
+  background: rgb(24 34 53 / 80%);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.toggle-btn:hover {
+  color: var(--text-soft);
+  background: rgb(30 41 59 / 90%);
+  border-color: rgb(56 189 248 / 30%);
+}
+
+.toggle-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.toggle-btn .toggle-icon {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s ease;
+}
+
+.toggle-btn.collapsed .toggle-icon {
+  transform: rotate(-90deg);
+}
+
+.type-meta {
+  padding: 2px 8px;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #bae6fd;
+  background: rgb(56 189 248 / 14%);
+  border: 1px solid rgb(56 189 248 / 20%);
+  border-radius: 999px;
+}
+
+.type-label {
+  padding: 2px 8px;
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgb(148 163 184 / 12%);
+  border: 1px solid rgb(148 163 184 / 18%);
+  border-radius: 999px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
